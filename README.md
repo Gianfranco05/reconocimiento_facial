@@ -43,12 +43,13 @@ Documentación detallada: [visión y liveness](docs/vision.md) · [API](docs/api
 - Configuración editable en caliente: umbral, cooldown, FPS, máximo de rostros, cámara.
 
 **Plataforma**
+- Página de inicio pública en `/` para quien no inició sesión; con sesión, `/` es el dashboard.
 - API REST (FastAPI) documentada con OpenAPI.
 - Frontend React + TypeScript con CSS Modules (sin frameworks de CSS).
 - PostgreSQL con migraciones (Alembic); embeddings **cifrados**.
 - Login con roles administrador/operador: sesión JWT en cookie HttpOnly, revocable.
 - Docker Compose: tres contenedores sin root, con healthchecks.
-- Logs con id de request; 292 tests (264 del backend, con modelos y fotos reales, y 28 del frontend) y 96 % de cobertura en el backend.
+- Logs con id de request; 299 tests (264 del backend, con modelos y fotos reales, y 35 del frontend) y 96 % de cobertura en el backend.
 
 ## Arquitectura
 
@@ -287,9 +288,10 @@ reconocimiento_facial/
 │   ├── Dockerfile, docker-entrypoint.sh, requirements*.txt, pyproject.toml
 ├── frontend/
 │   ├── src/
-│   │   ├── pages/             # Dashboard, Reconocimiento, Personas, Registro, Detalle, Asistencia,
+│   │   ├── pages/             # Inicio, Dashboard, Reconocimiento, Personas, Registro, Detalle, Asistencia,
 │   │   │                      #   Historial, Estadísticas, Configuración, Login
-│   │   ├── components/        # Layout, CameraView, FaceEnrollment, LivenessPanel, BarChart, ui/…
+│   │   ├── components/        # Layout, CameraView, FaceEnrollment, LivenessPanel, BarChart, FaceMesh, ui/…
+│   │   ├── assets/fonts/      # Tipografía de la página de inicio
 │   │   ├── auth/              # Contexto de sesión y rutas protegidas
 │   │   ├── hooks/             # useCamera, useLiveness, useAsync, useFilters
 │   │   ├── services/          # Cliente HTTP tipado
@@ -307,6 +309,10 @@ reconocimiento_facial/
 
 Con datos **ficticios** de demostración (nombres inventados, una semana de actividad):
 
+| Página de inicio | Login |
+|---|---|
+| ![Página de inicio: título, botón para ingresar, rostro de malla poligonal y tres datos del sistema](docs/capturas/inicio.png) | ![Inicio de sesión](docs/capturas/login.png) |
+
 | Dashboard | Estadísticas |
 |---|---|
 | ![Dashboard: personas registradas, reconocimientos de hoy, presentes, desconocidos y actividad reciente](docs/capturas/dashboard.png) | ![Estadísticas: reconocimientos y asistencia por día y reconocimientos por persona](docs/capturas/estadisticas.png) |
@@ -319,9 +325,9 @@ Con datos **ficticios** de demostración (nombres inventados, una semana de acti
 |---|---|
 | ![Asistencia: filtros, entradas y salidas, exportación CSV](docs/capturas/asistencia.png) | ![Historial: reconocimientos conocidos y desconocidos con confianza, distancia y cámara](docs/capturas/historial.png) |
 
-| Configuración | Login |
-|---|---|
-| ![Configuración: umbral, cooldown, cámara y garantías de privacidad](docs/capturas/configuracion.png) | ![Inicio de sesión](docs/capturas/login.png) |
+| Configuración |
+|---|
+| ![Configuración: umbral, cooldown, cámara y garantías de privacidad](docs/capturas/configuracion.png) |
 
 > ⏳ **Pendiente: Reconocimiento y Liveness.** Estas pantallas muestran la cámara en vivo con el rostro de una persona, así que la captura debe hacerse con una webcam real y el consentimiento de quien aparece. Guardarlas como `docs/capturas/reconocimiento.png` y `docs/capturas/liveness.png`.
 
@@ -393,6 +399,7 @@ Detalle y medidas de seguridad: [docs/seguridad.md](docs/seguridad.md).
 - [x] **Sprint 8 — Docker:** Dockerfiles, Compose, healthchecks.
 - [x] **Sprint 9 — Calidad:** cobertura de tests, lint, manejo de errores, logs con id de request, documentación de la API, README.
 - [x] **Mejora — HTTPS en Docker:** perfil `https` con Caddy (CA local o Let's Encrypt) y corrección de la IP del cliente detrás de los proxies.
+- [x] **Mejora — Página de inicio:** presentación pública en `/` y acceso al login.
 
 **Próximos pasos posibles:** capturas de Reconocimiento y Liveness con una webcam real; calibrar los umbrales con la cámara de uso; probar el modo Let's Encrypt con un dominio real; pantalla de administración de usuarios; estado compartido (p. ej. Redis) para correr varios workers.
 
@@ -410,4 +417,4 @@ Copyright (c) 2026 Gianfranco Canciani. FaceTrack se publica bajo una **licencia
 
 Para uso comercial, licencias institucionales (con instalación y personalización), distribución a terceros o cualquier otro uso no previsto, contactar al autor a través de [GitHub](https://github.com/Gianfranco05).
 
-Las dependencias, los modelos preentrenados (OpenCV Zoo, MediaPipe) y las imágenes de prueba de terceros conservan sus propias licencias.
+Las dependencias, los modelos preentrenados (OpenCV Zoo, MediaPipe), las imágenes de prueba, la malla facial (MediaPipe) y la tipografía (Albert Sans) son de terceros y conservan sus propias licencias. Los textos de las de MediaPipe y Albert Sans están en [`frontend/public/licencias/`](frontend/public/licencias/).

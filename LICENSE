@@ -271,7 +271,13 @@ siguientes componentes, que conservan sus propias licencias y titulares:
   b) los modelos de visión preentrenados de OpenCV Zoo (YuNet, SFace) y de
      MediaPipe, incluido el archivo models/blaze_face_short_range.tflite;
   c) las imágenes de prueba de backend/tests/fixtures (retratos oficiales de
-     dominio público y la imagen de ejemplo de OpenCV).
+     dominio público y la imagen de ejemplo de OpenCV);
+  d) la malla facial canónica de MediaPipe (Google, licencia Apache 2.0;
+     origen: mediapipe/modules/face_geometry/data/canonical_face_model.obj),
+     incluida, convertida a TypeScript, en
+     frontend/src/components/faceMeshData.ts;
+  e) la tipografía Albert Sans (licencia SIL Open Font License 1.1), incluida
+     en frontend/src/assets/fonts.
 
 Esta licencia no otorga derechos sobre esos componentes ni restringe los
 derechos que conceden sus propias licencias. Usarlos según sus licencias no
