@@ -104,13 +104,23 @@ FACETRACK_REQUIRE_DB=1 python -m pytest --cov=app    # 264 tests, 96 % de cobert
 ruff check .                                         # lint (estilo, bugs comunes, seguridad)
 
 cd frontend
-npm test                                             # Vitest + Testing Library
+npm test                                             # 35 tests (Vitest + Testing Library)
+npm run typecheck                                    # solo tipos
 npm run build                                        # incluye el type-check estricto
 ```
 
 - Los tests usan **modelos reales y fotos reales** (`backend/tests/fixtures`: retratos oficiales de dominio público y la imagen de ejemplo de OpenCV). El parpadeo se prueba "cerrando" los ojos de fotos reales, y la cámara, con vídeos generados.
 - Los de base de datos usan `facetrack_test` (creada por el contenedor), aplican las migraciones desde cero y revierten cada test. Si PostgreSQL no responde, se saltean; con `FACETRACK_REQUIRE_DB=1` fallan (usarlo siempre, para que una base caída no pase desapercibida).
 - Hay tests que protegen invariantes: toda ruta nueva exige sesión, `docs/openapi.json` está al día y el test de concurrencia de asistencia falla si se quita el bloqueo de fila.
+
+## Página de inicio
+
+`/` depende de la sesión: sin ella muestra `LandingPage`, y con ella, el dashboard. Lo decide `RequireAuth` con la prop `publicHome`, que recibe en `App.tsx`; ninguna otra ruta cambia.
+
+- Se carga con `lazy()`: la malla y la tipografía no se descargan con sesión iniciada.
+- `FaceMesh` dibuja en un canvas la malla de `faceMeshData.ts`. La geometría se calcula una vez; al cambiar de tamaño solo se vuelve a dibujar.
+- Es siempre oscura: sus colores están en `LandingPage.module.css`, no en los tokens de `global.css`.
+- La malla (MediaPipe) y la tipografía (Albert Sans) son de terceros: sus licencias están en `frontend/public/licencias/`. Si se suma otro recurso de terceros, agregarlo ahí y en la sección 11 de `LICENSE`.
 
 ## Logs
 

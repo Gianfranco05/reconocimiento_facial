@@ -97,7 +97,7 @@ El reconocimiento **no está acoplado a MediaPipe ni a un modelo concreto**: `Fa
 | **Visión** | OpenCV (YuNet, SFace), MediaPipe Tasks (Face Landmarker, BlazeFace), NumPy |
 | **Seguridad** | Argon2id, PyJWT, cryptography (Fernet) |
 | **Frontend** | React 19, TypeScript, Vite, React Router, CSS Modules, Lucide |
-| **Infraestructura** | PostgreSQL 17, Docker Compose, nginx |
+| **Infraestructura** | PostgreSQL 17, Docker Compose, nginx, Caddy (HTTPS opcional) |
 | **Calidad** | pytest, pytest-cov, Ruff, Vitest, Testing Library |
 
 ## Instalación con Docker
@@ -105,6 +105,8 @@ El reconocimiento **no está acoplado a MediaPipe ni a un modelo concreto**: `Fa
 Requisitos: Docker con Compose.
 
 ```bash
+git clone https://github.com/Gianfranco05/reconocimiento_facial.git
+cd reconocimiento_facial
 cp .env.example .env
 ```
 
@@ -122,7 +124,9 @@ docker compose up -d --build
 docker compose exec backend python -m app.cli.users create admin --role admin
 ```
 
-Abrir **<http://localhost:8080>**.
+Abrir **<http://localhost:8080>** y pulsar *Ingresar*.
+
+Para actualizar una instalación: `git pull` y `docker compose up -d --build` (las migraciones se aplican solas y los datos se conservan).
 
 ```
 navegador ──▶ frontend (nginx :8080) ──/api──▶ backend (:8000, red interna) ──▶ postgres (volumen postgres_data)
@@ -217,6 +221,7 @@ Se leen de `.env` (ver [.env.example](.env.example)). Un valor fuera de rango ha
 | `FACETRACK_HOSTS` / `FACETRACK_TLS` / `FACETRACK_DEFAULT_SNI` | `localhost` / `internal` / `localhost` | Perfil `https`: direcciones del sitio, tipo de certificado y certificado por defecto (ver [HTTPS](#https-para-usarlo-desde-otros-dispositivos)) |
 | `HTTP_PORT` / `HTTPS_PORT` | `80` / `443` | Perfil `https`: puertos publicados por Caddy |
 | `POSTGRES_USER` / `POSTGRES_PASSWORD` | `postgres` / `postgres` | Credenciales de la base (cambiarlas fuera de una prueba local) |
+| `POSTGRES_HOST_PORT` | `5433` | Puerto de PostgreSQL en `127.0.0.1`. Si se cambia, actualizar `DATABASE_URL` y `TEST_DATABASE_URL` |
 
 ## Ejecución local
 
@@ -296,10 +301,13 @@ reconocimiento_facial/
 │   │   ├── hooks/             # useCamera, useLiveness, useAsync, useFilters
 │   │   ├── services/          # Cliente HTTP tipado
 │   │   ├── types/, utils/, styles/
+│   ├── public/licencias/      # Textos de licencias de terceros (también van en la aplicación compilada)
 │   ├── Dockerfile, nginx.conf
 ├── models/                    # Modelos de visión (los .onnx/.task se descargan; no se versionan)
 ├── docs/                      # vision.md, api.md, seguridad.md, desarrollo.md, openapi.json
-├── docker/postgres/init/      # Crea la base de tests
+├── docker/
+│   ├── postgres/init/         # Crea la base de tests
+│   └── caddy/                 # Configuración del perfil https
 ├── data/                      # Datos locales (no se versionan)
 ├── docker-compose.yml, .env.example
 └── Reconocimiento.py          # Entrada del proyecto original (sigue funcionando)
