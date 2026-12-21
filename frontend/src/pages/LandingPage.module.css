@@ -1,0 +1,192 @@
+/*
+ * Página de inicio: siempre oscura y con tipografía propia, sin importar el
+ * tema del sistema. Sus colores viven acá y no en los tokens de global.css.
+ */
+
+@font-face {
+  font-family: "Albert Sans";
+  src: url("../assets/fonts/albert-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+.page {
+  --landing-bg: #071021;
+  --landing-text: #eaf1ff;
+  --landing-text-soft: #a9bde4;
+  --landing-label: #8fa6d4;
+  --landing-line: #20365f;
+  --landing-brand: #5b8cff;
+  --landing-button: #2e6aff;
+  --landing-button-hover: #2459e0;
+  --landing-focus: #a9c4ff;
+  --landing-glow: #123a86;
+  --landing-glow-mid: #0b2150;
+
+  isolation: isolate; /* el resplandor (z-index: -1) queda sobre el fondo de la página */
+  overflow: hidden;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) 42.25%;
+  column-gap: 3%;
+  min-height: 100%;
+  padding: 48px max(5.625%, (100% - 1600px) / 2) 46px;
+  background: var(--landing-bg);
+  color: var(--landing-text);
+  color-scheme: dark;
+  font-family: "Albert Sans", system-ui, sans-serif;
+}
+
+/* Lo que asoma al estirar el scroll, y la barra de desplazamiento, también oscuros. */
+:root:has(.page) {
+  color-scheme: dark;
+}
+
+body:has(.page) {
+  background: #071021;
+}
+
+.page :focus-visible {
+  outline: 3px solid var(--landing-focus);
+  outline-offset: 3px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-size: 1.5625rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.brand svg {
+  flex: none;
+  color: var(--landing-brand);
+}
+
+.copy {
+  grid-row: 2;
+  align-self: center;
+  padding-block: 40px;
+}
+
+.copy h1 {
+  font-size: clamp(2.5rem, 0.5rem + 5.15vw, 6.25rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+
+.copy p {
+  max-width: 18.4em;
+  margin: 26px 0 38px;
+  color: var(--landing-text-soft);
+  font-size: clamp(1.125rem, 0.5rem + 1.25vw, 1.75rem);
+  line-height: 1.45;
+}
+
+.button {
+  display: inline-block;
+  padding: 17px 32px;
+  border-radius: 8px;
+  background: var(--landing-button);
+  color: #ffffff;
+  font-size: 1.4375rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.button:hover {
+  background: var(--landing-button-hover);
+  text-decoration: none;
+}
+
+/* El rostro ocupa también la altura de la marca, como en el diseño. */
+.face {
+  position: relative;
+  grid-area: 1 / 2 / 3 / 3;
+  min-height: 420px;
+  margin-bottom: 18px;
+}
+
+.face::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 63%;
+  left: 48%;
+  width: 200%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, var(--landing-glow) 0, var(--landing-glow-mid) 55%, transparent 98%);
+}
+
+.mesh {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.facts {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 56px;
+  margin: 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--landing-line);
+  line-height: 1.45;
+}
+
+.facts dt {
+  color: var(--landing-label);
+  font-size: 1.1875rem;
+}
+
+.facts dd {
+  margin: 0;
+  font-size: 1.3125rem;
+  font-weight: 500;
+}
+
+@media (max-width: 860px) {
+  .page {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding: 24px 24px 40px;
+  }
+
+  .copy {
+    align-self: stretch;
+    padding-block: 16px 0;
+  }
+
+  .copy h1 {
+    font-size: clamp(2.25rem, 12vw, 4rem);
+  }
+
+  .copy p {
+    margin: 20px 0 28px;
+  }
+
+  .face {
+    align-self: center;
+    width: 100%;
+    max-width: 380px;
+    min-height: 0;
+    margin: 0;
+    aspect-ratio: 477 / 617;
+  }
+
+  .face::before {
+    width: 180%;
+  }
+
+  .facts {
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+}
