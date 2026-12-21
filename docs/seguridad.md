@@ -40,7 +40,7 @@ python -m app.cli.users list | set-password <usuario> | deactivate <usuario> | a
 | Tráfico en claro | Perfil `https` de Compose: TLS con Caddy, HTTP → HTTPS (308) y `Strict-Transport-Security`; con HTTPS la cookie `Secure` funciona desde otros dispositivos |
 | Contenedores | Backend y nginx sin root; código de solo lectura; el backend no publica puertos y PostgreSQL solo escucha en `127.0.0.1` |
 
-**Frontend.** Las rutas redirigen al login si no hay sesión y vuelven al destino original, solo si es una ruta interna (evita redirecciones abiertas). Si la API responde 401 (sesión vencida o cerrada), la interfaz vuelve al login. Un operador no ve las acciones de administración; la API las valida igual.
+**Frontend.** Sin sesión, `/` muestra la página de inicio pública, que es estática: no consulta ni muestra datos del sistema. Las demás rutas redirigen al login y vuelven al destino original, solo si es una ruta interna (evita redirecciones abiertas). Si la API responde 401 (sesión vencida o cerrada), la interfaz sale de la sesión: vuelve al login, o a la página de inicio si estaba en `/`. Un operador no ve las acciones de administración; la API las valida igual.
 
 ## Privacidad
 
